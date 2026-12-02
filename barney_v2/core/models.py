@@ -3,20 +3,20 @@ Model Registry: Centralized management for LLM routing and cost tracking.
 """
 
 MODEL_REGISTRY = {
-    "llama-3.1-8b-instant": {
-        "id": "llama-3.1-8b-instant",
+    "openai/gpt-oss-20b": {
+        "id": "openai/gpt-oss-20b",
         "role": "fast",
         "rpm": 30,
-        "cost_in": 0.05 / 1_000_000,
-        "cost_out": 0.08 / 1_000_000,
+        "cost_in": 0.17 / 1_000_000,
+        "cost_out": 0.36 / 1_000_000,
         "desc": "High-speed, low-precision for routine tasks."
     },
-    "llama-3.3-70b-versatile": {
-        "id": "llama-3.3-70b-versatile",
+    "openai/gpt-oss-120b": {
+        "id": "openai/gpt-oss-120b",
         "role": "strong",
         "rpm": 10,
-        "cost_in": 0.59 / 1_000_000,
-        "cost_out": 0.79 / 1_000_000,
+        "cost_in": 0.33 / 1_000_000,
+        "cost_out": 0.71 / 1_000_000,
         "desc": "High-precision, high-cost for tactical planning."
     }
 }
@@ -28,11 +28,11 @@ class ModelRouter:
         from redis_client import get_model_experience, get_throttle_pressure
         from core.scoring import SemanticEvaluator
 
-        return MODEL_REGISTRY["llama-3.3-70b-versatile"]["id"]
+        return MODEL_REGISTRY["openai/gpt-oss-120b"]["id"]
         
         # 1. Dynamic Economic Guardrails (Phase 35)
         # 4. Standard Role-Based Selection
-        return MODEL_REGISTRY["llama-3.3-70b-versatile"]["id"]
+        return MODEL_REGISTRY["openai/gpt-oss-120b"]["id"]
 
     @staticmethod
     def calculate_cost(model_id: str, prompt_tokens: int, completion_tokens: int) -> float:

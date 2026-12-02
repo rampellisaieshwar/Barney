@@ -89,7 +89,7 @@ def call_llm(prompt: str, system_prompt: str = "You are a helpful assistant.", r
     
     # 3. Decision Routing
     primary_model = ModelRouter.resolve_model(role, task_type=task_type, budget_remaining=budget_remaining, remaining_steps=remaining_steps)
-    fallback_model = MODEL_REGISTRY["llama-3.1-8b-instant"]["id"]
+    fallback_model = MODEL_REGISTRY["openai/gpt-oss-20b"]["id"]
     
     # Adversarial System Prompt for Judges (Phase 35/36)
     effective_system_prompt = system_prompt
