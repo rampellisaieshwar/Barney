@@ -90,7 +90,7 @@ export const TaskConsole: React.FC<TaskConsoleProps> = ({ theme, onSettingsClick
       const steps: PlanStep[] = [];
       let finalAnswer = "";
       for await (const step of api.streamTask(userMsg)) {
-        if (step.title === 'Final Answer') {
+        if (step.title === 'Final Answer' || step.status === 'failed') {
           finalAnswer = step.description;
         }
         steps.push(step);
@@ -305,7 +305,7 @@ export const TaskConsole: React.FC<TaskConsoleProps> = ({ theme, onSettingsClick
               type="text"
               value={goal}
               onChange={(e) => setGoal(e.target.value)}
-              placeholder="What should Barney do?"
+              placeholder="Ask Barney or paste a public Instagram Reel link"
               className="flex-1 bg-transparent px-8 py-6 text-lg outline-none placeholder:opacity-30"
               disabled={isProcessing}
               autoFocus

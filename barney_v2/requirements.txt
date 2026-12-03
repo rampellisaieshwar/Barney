@@ -7,3 +7,7 @@ groq
 streamlit
 requests
 cryptography
+
+yt-dlp>=2026.11.23
+beautifulsoup4
+duckduckgo-search

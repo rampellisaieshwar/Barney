@@ -114,7 +114,15 @@ def start_worker():
                     update_task(task_id, "RUNNING", worker_id=WORKER_ID, user_id=user_id)
                     append_log(task_id, f"{tag_prefix} Executing Implementation Plan...")
                     
-                    result = run_task(task_input, task_id=task_id, user_id=user_id)
+                    from core.reel_factcheck import find_reel, check_reel_with_heartbeat
+                    reel_url = find_reel(task_input)
+                    if reel_url:
+                        append_log(task_id, f"{tag_prefix} Reading public Reel audio and checking claims...")
+                        result = check_reel_with_heartbeat(
+                            reel_url, lambda: update_task(task_id, "RUNNING", worker_id=WORKER_ID, user_id=user_id)
+                        )
+                    else:
+                        result = run_task(task_input, task_id=task_id, user_id=user_id)
                     
                     # Terminal failure (BRAIN_DEAD) awareness
                     is_brain_dead = False

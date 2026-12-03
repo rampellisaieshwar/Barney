@@ -26,6 +26,7 @@ export const api = {
       // Poll until done
       let isDone = false;
       let lastLogsCount = 0;
+      let statusFailures = 0;
 
       while (!isDone) {
         await new Promise(r => setTimeout(r, 2000));
@@ -33,7 +34,11 @@ export const api = {
         const statusRes = await fetch(`${BASE}/status/${task_id}`, {
           headers: { 'x-api-key': API_KEY }
         });
-        if (!statusRes.ok) continue;
+        if (!statusRes.ok) {
+          if (statusRes.status >= 500 && ++statusFailures < 3) continue;
+          throw new Error(`Could not retrieve task ${task_id} (HTTP ${statusRes.status}).`);
+        }
+        statusFailures = 0;
 
         const data = await statusRes.json();
         const logs: string[] = data.logs || [];
@@ -91,7 +96,7 @@ export const api = {
       yield {
         id: 'err',
         title: 'Connection Failed',
-        description: 'Could not reach backend',
+        description: err instanceof Error ? err.message : 'Could not reach backend',
         status: 'failed' as const,
         stage: 'validate' as const,
         risk: { score: 100, level: 'high' as const, reasoning: 'Down' },
